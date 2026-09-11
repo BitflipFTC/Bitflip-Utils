@@ -51,7 +51,6 @@ dependencies {
     implementation libs.ftc.common
     
     implementation libs.androidx.appcompat
-    implementation libs.pedro.ftc
     implementation libs.bylazar.fullpanels
 }
 
@@ -62,7 +61,7 @@ afterEvaluate {
                 from components.release
                 groupId = 'club.bitflip'
                 artifactId = 'utils'
-                version = '1.0.3'
+                version = '1.0.4'
             }
         }
         repositories {
