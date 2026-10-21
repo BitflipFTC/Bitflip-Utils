@@ -18,10 +18,13 @@ class ServoEx(
             pwmRange = PwmControl.PwmRange(500.0, 2500.0)
         }
 
-    private var lastSetPosition = 0.5
+    private var lastSetPosition = -1.0
 
     /**
      * @param position the position to set the servo to
+     *
+     *
+     * Returns -1.0 if the position hasn't been set yet on this servo.
      */
     var position: Double
         get() = lastSetPosition
