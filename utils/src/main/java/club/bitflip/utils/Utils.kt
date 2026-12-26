@@ -1,9 +1,5 @@
 package club.bitflip.utils
 
-import com.pedropathing.geometry.BezierCurve
-import com.pedropathing.geometry.BezierLine
-import com.pedropathing.geometry.Pose
-import com.pedropathing.paths.PathBuilder
 import com.qualcomm.robotcore.hardware.Gamepad
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit
 
@@ -17,22 +13,6 @@ fun Gamepad.dpadToAxes(): Pair<Double, Double> {
 
     return Pair(x, y)
 }
-
-fun PathBuilder.buildBasicLine(p1: Pose, p2: Pose): PathBuilder = this
-    .addPath(BezierLine(p1, p2))
-    .setLinearHeadingInterpolation(p1.heading, p2.heading)
-
-fun PathBuilder.buildCurvedLine(p1: Pose, c: Pose, p2: Pose): PathBuilder = this
-    .addPath(BezierCurve(p1, c, p2))
-    .setLinearHeadingInterpolation(p1.heading, p2.heading)
-
-fun PathBuilder.buildCurvedTangentLine(p1: Pose, c: Pose, p2: Pose): PathBuilder = this
-    .addPath(BezierCurve(p1, c, p2))
-    .setTangentHeadingInterpolation()
-
-fun PathBuilder.buildTangentLine(p1: Pose, p2: Pose): PathBuilder = this
-    .addPath(BezierLine(p1, p2))
-    .setTangentHeadingInterpolation()
 
 /**
  * @author WPIlib i think (copied from solverslib)
